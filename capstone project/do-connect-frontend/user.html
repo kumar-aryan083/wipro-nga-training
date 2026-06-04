@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DoConnect | User Dashboard</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="app-body user-shell">
+  <aside class="app-sidebar">
+    <a class="sidebar-brand" href="index.html">
+      <span class="brand-mark small">DC</span>
+      <span>DoConnect</span>
+    </a>
+    <nav class="side-nav" aria-label="User navigation">
+      <button class="nav-btn active" data-section="questionsSection">Questions</button>
+      <button class="nav-btn" data-section="chatSection">Chat</button>
+      <button class="nav-btn" data-section="profileSection">Profile</button>
+    </nav>
+  </aside>
+
+  <main class="app-main">
+    <header class="app-topbar">
+      <div>
+        <p class="eyebrow">User Dashboard</p>
+        <h1>Question workspace</h1>
+      </div>
+      <div class="topbar-actions">
+        <span id="userEmail" class="session-pill">User</span>
+        <button id="logoutBtn" class="danger ghost-btn">Logout</button>
+      </div>
+    </header>
+
+    <section class="dashboard-stats" aria-label="User dashboard stats">
+      <article class="stat-card">
+        <span id="questionCount">0</span>
+        <p>Approved Questions</p>
+      </article>
+      <article class="stat-card">
+        <span id="answerCount">0</span>
+        <p>Visible Answers</p>
+      </article>
+      <article class="stat-card">
+        <span id="peopleCount">0</span>
+        <p>Users</p>
+      </article>
+    </section>
+
+    <section id="questionsSection" class="panel active">
+      <div class="panel-header">
+        <div>
+          <p class="eyebrow">Q&A Threads</p>
+          <h2>Ask, search, and answer</h2>
+        </div>
+        <div class="panel-actions">
+          <button id="openQuestionModalBtn">Ask Question</button>
+          <button id="refreshQuestionsBtn" class="secondary-btn">Refresh</button>
+        </div>
+      </div>
+
+      <div class="qa-layout">
+        <div class="qa-main">
+          <article class="question-search-bar">
+            <input id="searchKeyword" placeholder="Search questions by topic, title, or text" />
+            <button id="searchBtn" class="secondary-btn">Search</button>
+          </article>
+          <div id="questionsList" class="question-feed"></div>
+        </div>
+        <aside class="qa-sidebar" aria-label="Question workspace summary">
+          <article class="side-panel">
+            <h3>DoConnect Q&A</h3>
+            <p>Browse approved questions, open answers, and contribute helpful responses for review.</p>
+          </article>
+          <article class="side-panel">
+            <h3>Quick stats</h3>
+            <div class="side-stat"><span id="sideQuestionCount">0</span><p>approved questions</p></div>
+            <div class="side-stat"><span id="sideAnswerCount">0</span><p>visible answers</p></div>
+          </article>
+        </aside>
+      </div>
+    </section>
+
+    <section id="chatSection" class="panel">
+      <div class="panel-header">
+        <div>
+          <p class="eyebrow">User Chat</p>
+          <h2>Conversation</h2>
+        </div>
+        <div class="panel-actions">
+          <button id="openMessageModalBtn">New Message</button>
+          <button id="loadUsersBtn" class="secondary-btn">Refresh Users</button>
+        </div>
+      </div>
+
+      <div class="chat-workspace">
+        <aside class="chat-contacts-panel">
+          <div class="chat-search">
+            <input id="contactSearch" placeholder="Search users" />
+          </div>
+          <div id="usersList" class="contact-list"></div>
+        </aside>
+
+        <section class="conversation-panel">
+          <header class="conversation-header">
+            <div>
+              <p class="eyebrow">Selected conversation</p>
+              <h3 id="conversationTitle">Choose a user</h3>
+            </div>
+            <div class="conversation-lookup">
+              <input id="conversationUserId" type="number" min="1" placeholder="User ID" />
+              <button id="loadConversationBtn" class="secondary-btn">Open</button>
+            </div>
+          </header>
+          <div id="chatList" class="chat-list conversation-list">
+            <div class="empty-state">Select a user from the list to open a conversation.</div>
+          </div>
+          <form id="chatComposerForm" class="chat-composer">
+            <input id="chatComposerInput" name="message" placeholder="Write a message to the selected user" disabled required />
+            <button id="sendSelectedMessageBtn" type="submit" disabled>Send</button>
+          </form>
+        </section>
+      </div>
+    </section>
+
+    <section id="profileSection" class="panel">
+      <div class="panel-header">
+        <div>
+          <p class="eyebrow">Profile</p>
+          <h2>Your session</h2>
+        </div>
+        <button id="reloadProfileBtn" class="secondary-btn">Reload Profile</button>
+      </div>
+
+      <div id="profileResult" class="cards"></div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast" role="status"></div>
+
+  <script src="js/api.js"></script>
+  <script src="js/user.js"></script>
+</body>
+</html>

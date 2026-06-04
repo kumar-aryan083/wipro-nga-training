@@ -1,0 +1,40 @@
+# Maven
+target/
+.mvn/wrapper/maven-wrapper.jar
+
+# Java
+*.class
+*.jar
+*.war
+*.ear
+
+# IDE
+.vscode/
+.idea/
+*.iml
+.project
+.classpath
+.settings/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+logs/
+
+# H2 database files
+**/data/
+*.mv.db
+*.trace.db
+
+# Secrets / environment
+.env
+.env.*
+application-local.properties
+application-local.yml
+
+# Build generated
+out/
+bin/
